@@ -154,6 +154,77 @@ export const ABOUT_STATS = [
   { value: '14', label: 'UGC Value Courses' },
 ];
 
+export const HERO_VIDEO = {
+  src: '/videos/snmv-campus-reel.mp4',
+  poster: '/videos/snmv-campus-poster.jpg',
+  duration: 26,
+  chapters: [
+    {
+      id: 'ch-campus',
+      start: 0,
+      end: 3.6,
+      label: 'Campus Aerial',
+      kicker: 'ADMISSIONS OPEN · UG · PG · MBA · PH.D.',
+      title: 'Shape Your Future with Value-Based Education',
+      subtitle: 'Learn · Lead · Innovate · Excel — Autonomous · Promoted by Coimbatore Welfare Association',
+    },
+    {
+      id: 'ch-courtyard',
+      start: 3.6,
+      end: 7.2,
+      label: 'Heritage Courtyard',
+      kicker: 'ESTABLISHED 1989 · MALUMACHAMPATTI, COIMBATORE',
+      title: 'Excellence in Higher Education Across 50 Acres',
+      subtitle: 'Affiliated to Bharathiar University · AICTE Approved · NAAC “A+” Grade',
+    },
+    {
+      id: 'ch-auditorium',
+      start: 7.2,
+      end: 10.8,
+      label: 'Seminars',
+      kicker: 'CONVENIENT HOURS · 8.30 A.M. TO 1.30 P.M.',
+      title: 'Inspiring Minds Through Seminars & Innovation',
+      subtitle: '3,231 students mentored by 147 teaching faculty and 100 non-teaching staff members',
+    },
+    {
+      id: 'ch-labs',
+      start: 10.8,
+      end: 14.4,
+      label: 'Research Labs',
+      kicker: 'SCIENCE, COMPUTING & UGC VALUE COURSES',
+      title: 'Hands-On Research & Modern Laboratories',
+      subtitle: '39+ UG, PG & Ph.D programmes complemented by 14 UGC value addition courses',
+    },
+    {
+      id: 'ch-convocation',
+      start: 14.4,
+      end: 18.0,
+      label: 'Graduation Day',
+      kicker: 'CONVOCATION · 12-12-2026',
+      title: 'Celebrating 34th Graduation Day & Achievers',
+      subtitle: 'Honouring holistic scholars ready to lead globally and serve society',
+    },
+    {
+      id: 'ch-culture',
+      start: 18.0,
+      end: 21.6,
+      label: 'Regalia 2026',
+      kicker: 'LIFE @ SNMV · CULTURE & TRADITION',
+      title: 'Vibrant Campus Fests & Student Leadership',
+      subtitle: 'Regalia 2026, SWAJITH 2026, SAMRIDDHI 2026, and SNMV CHATHANTRA',
+    },
+    {
+      id: 'ch-sports',
+      start: 21.6,
+      end: 26.0,
+      label: 'Sports Day',
+      kicker: 'SCHOLARSHIPS · SPORTS & ISR SCHEME',
+      title: 'Athletics, Discipline & Holistic Growth',
+      subtitle: 'Merit Scholarship, Sports Scholarship, and free SNMV IAS Academy coaching',
+    },
+  ],
+};
+
 export const HERO_SLIDES = [
   {
     id: 'slide-1',

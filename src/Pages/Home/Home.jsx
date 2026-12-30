@@ -185,10 +185,11 @@ export default function Home({
 
   return (
     <main className="overflow-x-clip bg-canvas">
-      {/* 1. Editorial Hero Carousel */}
+      {/* 1. Full-Bleed College Video Flash Screen */}
       <Hero
         onNavigateSection={onNavigateSection}
         onOpenAnnouncements={onOpenAnnouncements}
+        onOpenAdmission={onOpenAdmission}
       />
 
       {/* 2. Architectural Institutional Ledger */}
