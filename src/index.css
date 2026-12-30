@@ -2,3 +2,220 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #141a33;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature SNMV Logo + White Gradients */
+.bg-white-mist {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f6fc 55%, #ffffff 100%);
+}
+
+.bg-white-gold-mist {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f6fc 62%, #fbf6ea 100%);
+}
+
+.bg-navy-gradient {
+  background: linear-gradient(135deg, #111647 0%, #22297a 58%, #303b9e 100%);
+}
+
+.bg-hero-bar-gradient {
+  background: linear-gradient(90deg, #111647 0%, #22297a 55%, #2f3b9c 100%);
+}
+
+.bg-crimson-gradient {
+  background: linear-gradient(135deg, #d91b22 0%, #b0141a 100%);
+}
+
+.bg-card-white-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fe 100%);
+}
+
+/* Smooth Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 80ms;
+}
+.reveal-delay-2 {
+  transition-delay: 160ms;
+}
+.reveal-delay-3 {
+  transition-delay: 240ms;
+}
+.reveal-delay-4 {
+  transition-delay: 320ms;
+}
+
+/* Hero Ken Burns & Slide Entry */
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes heroTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 6.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-hero-text {
+  animation: heroTextIn 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-progress-fill {
+  transform-origin: left;
+  animation: progressFill 6s linear forwards;
+}
+
+/* News Card Carousel Fade-Slide */
+@keyframes slideSwap {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-swap {
+  animation: slideSwap 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal Animations */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-fade {
+  animation: modalFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Course Tab Swap */
+@keyframes tabFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-fade {
+  animation: tabFade 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth Recruiter Logo Marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-hero-zoom,
+  .animate-hero-text,
+  .animate-progress-fill,
+  .animate-slide-swap,
+  .animate-modal-fade,
+  .animate-modal-panel,
+  .animate-tab-fade,
+  .animate-marquee {
+    animation: none;
+  }
+}
