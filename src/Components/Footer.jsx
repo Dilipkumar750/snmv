@@ -17,7 +17,7 @@ export default function Footer({ onNavigateSection }) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Contact & Brand */}
           <div className="lg:col-span-4">
-            <div className="inline-block rounded-xl bg-white p-3 shadow-lg">
+            <div className="inline-block bg-white p-3">
               <img
                 src={SNMV_LOGO}
                 alt="Shri Nehru Maha Vidyalaya College of Arts and Science"
@@ -26,7 +26,9 @@ export default function Footer({ onNavigateSection }) {
               />
             </div>
 
-            <h3 className="mt-6 font-display text-base font-bold text-white">Contact Us</h3>
+            <h3 className="mt-6 font-display text-xs font-bold uppercase tracking-[0.14em] text-gold-light">
+              Contact Us
+            </h3>
             <address className="mt-3 space-y-2.5 not-italic text-sm leading-relaxed text-white/75">
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
@@ -41,27 +43,18 @@ export default function Footer({ onNavigateSection }) {
               <p className="flex items-center gap-2.5 tabular-nums">
                 <Phone className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
                 <span>
-                  <a
-                    href={`tel:${CONTACT_INFO.phones[0]}`}
-                    className="transition-colors hover:text-gold-light"
-                  >
+                  <a href={`tel:${CONTACT_INFO.phones[0]}`} className="hover:text-white">
                     {CONTACT_INFO.phones[0]}
                   </a>{' '}
                   /{' '}
-                  <a
-                    href={`tel:${CONTACT_INFO.phones[1]}`}
-                    className="transition-colors hover:text-gold-light"
-                  >
+                  <a href={`tel:${CONTACT_INFO.phones[1]}`} className="hover:text-white">
                     {CONTACT_INFO.phones[1]}
                   </a>
                 </span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="transition-colors hover:text-gold-light"
-                >
+                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-white">
                   E-mail: {CONTACT_INFO.email}
                 </a>
               </p>
@@ -70,14 +63,16 @@ export default function Footer({ onNavigateSection }) {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-base font-bold text-white">Quick Links</h3>
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-gold-light">
+              Quick Links
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {CONTACT_INFO.quickLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href, item.tab)}
-                    className="text-white/75 transition-colors hover:text-gold-light"
+                    className="text-white/75 transition-colors hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -88,14 +83,16 @@ export default function Footer({ onNavigateSection }) {
 
           {/* Help & Info */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-base font-bold text-white">Help &amp; Info</h3>
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-gold-light">
+              Help &amp; Info
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {CONTACT_INFO.helpLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href)}
-                    className="text-white/75 transition-colors hover:text-gold-light"
+                    className="text-white/75 transition-colors hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -103,14 +100,16 @@ export default function Footer({ onNavigateSection }) {
               ))}
             </ul>
 
-            <h4 className="mt-7 font-display text-sm font-bold text-white">Follow Us On</h4>
+            <h4 className="mt-7 font-display text-xs font-bold uppercase tracking-[0.14em] text-gold-light">
+              Follow Us On
+            </h4>
             <div className="mt-3 flex items-center gap-2.5">
               <a
                 href="https://www.instagram.com/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Follow SNMV on Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/85 transition-colors hover:border-gold hover:bg-crimson hover:text-white"
+                className="flex h-9 w-9 items-center justify-center border border-white/20 text-white/80 transition-colors hover:border-gold hover:bg-crimson hover:text-white"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
@@ -119,36 +118,33 @@ export default function Footer({ onNavigateSection }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Follow SNMV on YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/85 transition-colors hover:border-gold hover:bg-crimson hover:text-white"
+                className="flex h-9 w-9 items-center justify-center border border-white/20 text-white/80 transition-colors hover:border-gold hover:bg-crimson hover:text-white"
               >
                 <YoutubeIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Location Card */}
+          {/* Location Panel */}
           <div className="lg:col-span-4">
-            <h3 className="font-display text-base font-bold text-white">Location</h3>
-            <div className="mt-4 rounded-2xl border border-gold/30 bg-navy-mid/70 p-5 backdrop-blur-sm">
-              <p className="font-display text-[11px] font-bold tracking-[0.12em] text-gold-light">
-                CAMPUS DIRECTIONS
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-gold-light">
+              Location
+            </h3>
+            <div className="mt-4 border border-white/15 bg-navy-mid p-6">
+              <p className="font-serif text-lg font-medium text-white">
+                Malumachampatti, Coimbatore – 641050
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                Situated on a serene 50-acre campus at Malumachampatti, near the famous Eachanari
-                temple on the Coimbatore–Pollachi National Highway.
+              <p className="mt-2 text-sm leading-relaxed text-white/75">
+                Located on a serene 50-acre campus near the famous Eachanari temple on the
+                Coimbatore–Pollachi National Highway.
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4 text-xs text-white/70 tabular-nums">
-                <span>Coimbatore – 641050</span>
-                <span aria-hidden="true">·</span>
-                <span>Tamil Nadu, India</span>
-              </div>
               <a
                 href="https://maps.google.com/?q=Shri+Nehru+Maha+Vidyalaya+College+of+Arts+and+Science+Malumachampatti+Coimbatore+641050"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 font-display text-sm font-bold text-gold-light transition-colors hover:text-white"
+                className="mt-5 inline-flex items-center gap-1.5 border-b border-gold-light pb-1 font-display text-xs font-bold uppercase tracking-[0.08em] text-gold-light transition-colors hover:border-white hover:text-white"
               >
-                <span>View on Google Maps</span>
+                <span>Open in Google Maps</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -156,8 +152,7 @@ export default function Footer({ onNavigateSection }) {
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="border-t border-white/10 bg-[#0A0E30]">
+      <div className="border-t border-white/10 bg-[#0A0D2E]">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-white/60 sm:flex-row sm:px-6 lg:px-8">
           <p className="text-center sm:text-left">
             © {CURRENT_YEAR} Shri Nehru Maha Vidyalaya (SNMV) College of Arts &amp; Science. All

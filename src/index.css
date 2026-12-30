@@ -6,15 +6,14 @@
   html {
     scroll-behavior: smooth;
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    background-color: #ffffff;
-    color: #141a33;
+    background-color: #eceff3;
+    color: #121629;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   h1,
   h2,
-  h3,
-  h4 {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  h3 {
     text-wrap: balance;
   }
 }
@@ -23,37 +22,45 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature SNMV Logo + White Gradients */
-.bg-white-mist {
-  background: linear-gradient(180deg, #ffffff 0%, #f3f6fc 55%, #ffffff 100%);
+/* Subtle Architectural Surface Gradients (Calm Light Gray Hierarchy) */
+.bg-surface-mist {
+  background: linear-gradient(180deg, #f3f5f8 0%, #e7ebf2 100%);
 }
 
-.bg-white-gold-mist {
-  background: linear-gradient(135deg, #ffffff 0%, #f3f6fc 62%, #fbf6ea 100%);
+.bg-surface-parchment {
+  background: linear-gradient(180deg, #eaeef4 0%, #f1efe9 100%);
 }
 
-.bg-navy-gradient {
-  background: linear-gradient(135deg, #111647 0%, #22297a 58%, #303b9e 100%);
+.bg-surface-slate {
+  background: linear-gradient(180deg, #e5e9f0 0%, #eef1f5 100%);
 }
 
-.bg-hero-bar-gradient {
-  background: linear-gradient(90deg, #111647 0%, #22297a 55%, #2f3b9c 100%);
+.bg-navy-architectural {
+  background: linear-gradient(135deg, #101442 0%, #191f61 60%, #1e246e 100%);
 }
 
-.bg-crimson-gradient {
-  background: linear-gradient(135deg, #d91b22 0%, #b0141a 100%);
+.bg-masthead-bar {
+  background: linear-gradient(90deg, #101442 0%, #1e246e 65%, #272f86 100%);
 }
 
-.bg-card-white-gradient {
-  background: linear-gradient(180deg, #ffffff 0%, #f7f9fe 100%);
+/* Refined Editorial Drop Cap */
+.editorial-lead::first-letter {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 0.86;
+  font-weight: 600;
+  float: left;
+  margin-right: 0.6rem;
+  margin-top: 0.2rem;
+  color: #1e246e;
 }
 
-/* Smooth Scroll Reveal */
+/* Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(18px);
+  transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -63,32 +70,32 @@
 }
 
 .reveal-delay-1 {
-  transition-delay: 80ms;
+  transition-delay: 70ms;
 }
 .reveal-delay-2 {
-  transition-delay: 160ms;
+  transition-delay: 140ms;
 }
 .reveal-delay-3 {
-  transition-delay: 240ms;
+  transition-delay: 210ms;
 }
 .reveal-delay-4 {
-  transition-delay: 320ms;
+  transition-delay: 280ms;
 }
 
-/* Hero Ken Burns & Slide Entry */
+/* Hero Motion */
 @keyframes heroZoom {
   from {
     transform: scale(1);
   }
   to {
-    transform: scale(1.06);
+    transform: scale(1.045);
   }
 }
 
 @keyframes heroTextIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -106,11 +113,11 @@
 }
 
 .animate-hero-zoom {
-  animation: heroZoom 6.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: heroZoom 6.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 .animate-hero-text {
-  animation: heroTextIn 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroTextIn 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-progress-fill {
@@ -118,23 +125,23 @@
   animation: progressFill 6s linear forwards;
 }
 
-/* News Card Carousel Fade-Slide */
-@keyframes slideSwap {
+/* Editorial Content Swap */
+@keyframes contentFade {
   from {
     opacity: 0;
-    transform: translateX(14px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
-.animate-slide-swap {
-  animation: slideSwap 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-content-fade {
+  animation: contentFade 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Modal Animations */
+/* Modals */
 @keyframes modalFadeIn {
   from {
     opacity: 0;
@@ -147,7 +154,7 @@
 @keyframes modalPanelIn {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.98);
+    transform: translateY(12px) scale(0.99);
   }
   to {
     opacity: 1;
@@ -156,30 +163,14 @@
 }
 
 .animate-modal-fade {
-  animation: modalFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-modal-panel {
-  animation: modalPanelIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalPanelIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Course Tab Swap */
-@keyframes tabFade {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-tab-fade {
-  animation: tabFade 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Smooth Recruiter Logo Marquee */
+/* Marquee */
 @keyframes marqueeScroll {
   from {
     transform: translateX(0);
@@ -192,7 +183,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 34s linear infinite;
+  animation: marqueeScroll 38s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee {
@@ -211,10 +202,9 @@
   .animate-hero-zoom,
   .animate-hero-text,
   .animate-progress-fill,
-  .animate-slide-swap,
+  .animate-content-fade,
   .animate-modal-fade,
   .animate-modal-panel,
-  .animate-tab-fade,
   .animate-marquee {
     animation: none;
   }

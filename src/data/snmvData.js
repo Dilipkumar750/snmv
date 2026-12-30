@@ -4,6 +4,9 @@ import libraryIasImg from '../assets/images/snmv_library_ias_1798618036910.jpg';
 import graduationDayImg from '../assets/images/snmv_graduation_day_1798618037059.jpg';
 import culturalFestImg from '../assets/images/snmv_cultural_fest_1798618037413.jpg';
 import sportsCampusImg from '../assets/images/snmv_sports_campus_1798618038861.jpg';
+import academicSeminarImg from '../assets/images/snmv_academic_seminar_1798625715546.jpg';
+import scienceLabImg from '../assets/images/snmv_science_lab_1798625716248.jpg';
+import educationBackdropImg from '../assets/images/snmv_education_backdrop_1798625717112.jpg';
 
 export const IMAGES = {
   campusHero: campusHeroImg,
@@ -12,6 +15,9 @@ export const IMAGES = {
   graduationDay: graduationDayImg,
   culturalFest: culturalFestImg,
   sportsCampus: sportsCampusImg,
+  academicSeminar: academicSeminarImg,
+  scienceLab: scienceLabImg,
+  educationBackdrop: educationBackdropImg,
 };
 
 export const TOP_DISCLOSURES = [
@@ -22,6 +28,8 @@ export const TOP_DISCLOSURES = [
   { label: 'NIRF', href: '#about' },
   { label: 'ARIIA', href: '#news' },
   { label: 'IIC', href: '#news' },
+  { label: 'Student Feedback', href: '#testimonials', feedbackTab: 'student' },
+  { label: 'Alumni Feedback', href: '#testimonials', feedbackTab: 'alumni' },
 ];
 
 export const NAV_ITEMS = [
@@ -89,6 +97,11 @@ export const NAV_ITEMS = [
         title: 'Latest News & Updates',
         desc: 'Convocations, fests, workshops, and campus milestones',
         href: '#news',
+      },
+      {
+        title: 'Campus Gallery',
+        desc: 'Labs, seminar halls, fests, sports, and campus life',
+        href: '#gallery',
       },
       {
         title: 'Campus Celebrations',
@@ -586,6 +599,84 @@ export const SOCIAL_POSTS = [
   },
 ];
 
+export const GALLERY_CATEGORIES = ['All', 'Campus', 'Academics', 'Cultural', 'Sports'];
+
+export const GALLERY_ITEMS = [
+  {
+    id: 'gal-1',
+    title: '50-Acre Green Campus Aerial',
+    category: 'Campus',
+    date: 'Malumachampatti, Coimbatore',
+    caption: 'Serene academic blocks surrounded by manicured lawns along the Coimbatore–Pollachi highway.',
+    image: campusHeroImg,
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'gal-2',
+    title: 'Main Auditorium & Guest Lecture Series',
+    category: 'Academics',
+    date: 'Academic Conclave',
+    caption: 'Industry experts and faculty addressing undergraduate, MBA, and postgraduate cohorts.',
+    image: academicSeminarImg,
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'gal-3',
+    title: 'Biotechnology & Computing Research Lab',
+    category: 'Academics',
+    date: 'Science Wing',
+    caption: 'Hands-on microscopy, bioinformatics, and practical computing laboratories overlooking campus greenery.',
+    image: scienceLabImg,
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'gal-4',
+    title: '34th Graduation Day Convocation',
+    category: 'Campus',
+    date: '12-12-2026',
+    caption: 'Celebrating academic excellence as graduates across UG, PG, MBA, and Ph.D receive honours.',
+    image: graduationDayImg,
+    imagePosition: 'object-left',
+  },
+  {
+    id: 'gal-5',
+    title: 'Regalia 2026 — Cultural Fest Stage',
+    category: 'Cultural',
+    date: '26-02-2026',
+    caption: 'Intercollegiate music, classical dance, and vibrant student performances across Coimbatore.',
+    image: culturalFestImg,
+    imagePosition: 'object-left',
+  },
+  {
+    id: 'gal-6',
+    title: 'Annual Sports Day & Track Finals',
+    category: 'Sports',
+    date: '13-03-2026',
+    caption: 'Inter-departmental athletics, relay finals, and Interschool Sports Fest on the main grounds.',
+    image: sportsCampusImg,
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'gal-7',
+    title: 'Heritage Courtyard & Colonnade',
+    category: 'Campus',
+    date: 'Est. 1989',
+    caption: 'Shaded architectural corridors connecting lecture halls, laboratories, and student commons.',
+    image: campusCourtyardImg,
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'gal-8',
+    title: 'IAS Academy Reference Library',
+    category: 'Academics',
+    date: 'Free Coaching Wing',
+    caption: 'Dedicated reading hall supporting free civil services coaching and Science Club research.',
+    image: libraryIasImg,
+    imagePosition: 'object-bottom',
+    imageScale: 'scale-[1.12]',
+  },
+];
+
 export const TESTIMONIALS = [
   {
     quote:
@@ -593,6 +684,7 @@ export const TESTIMONIALS = [
     name: 'Karthikeyan Sundaram',
     role: 'B.Sc (CS with DA) Alumnus',
     org: 'Batch of 2024',
+    audience: 'alumni',
   },
   {
     quote:
@@ -600,6 +692,7 @@ export const TESTIMONIALS = [
     name: 'Priyadharshini Raman',
     role: 'B.A (English) Alumna',
     org: 'Batch of 2023',
+    audience: 'alumni',
   },
   {
     quote:
@@ -607,6 +700,7 @@ export const TESTIMONIALS = [
     name: 'Aravind Narayanan',
     role: 'Campus Recruitment Lead',
     org: 'Coimbatore IT & Services Partner',
+    audience: 'alumni',
   },
   {
     quote:
@@ -614,6 +708,7 @@ export const TESTIMONIALS = [
     name: 'Meenakshi Velmurugan',
     role: 'B.Com (Finance) Scholar',
     org: 'Inter-University Athletics Medalist',
+    audience: 'student',
   },
   {
     quote:
@@ -621,6 +716,7 @@ export const TESTIMONIALS = [
     name: 'Sathish Kumar M.',
     role: 'M.B.A Graduate',
     org: '31st MBA Batch',
+    audience: 'student',
   },
   {
     quote:
@@ -628,6 +724,7 @@ export const TESTIMONIALS = [
     name: 'Divya Bharathi S.',
     role: 'M.Sc (Biotechnology) Alumna',
     org: 'Research Scholar',
+    audience: 'student',
   },
 ];
 
@@ -696,50 +793,116 @@ export const MEDIA_ITEMS = [
   {
     id: 'media-1',
     date: '12-12-2026',
-    title: '34th Graduation Day at SNMV Auditorium',
+    title: '34th Graduation Day Celebrated at SNMV Auditorium',
     source: 'Campus Chronicle',
+    edition: 'Coimbatore Edition',
     image: graduationDayImg,
     imagePosition: 'object-left',
+    summary:
+      'Graduating scholars across UG, PG, MBA, and Ph.D research disciplines received honours before distinguished faculty, parents, and CWA trustees.',
+    releaseBody:
+      'The 34th Graduation Day ceremony highlighted Shri Nehru Maha Vidyalaya’s three-decade legacy of value-based higher education on its 50-acre Malumachampatti campus. Speakers commended the college’s morning academic schedule, fourteen UGC value addition courses, and strong industry placement readiness.',
+    highlights: [
+      'Honours across 39+ UG, PG, MBA & Ph.D programmes',
+      'Recognition of university rank holders and research scholars',
+      'Address by Coimbatore Welfare Association leadership',
+      'Scholarship felicitation for meritorious students',
+    ],
   },
   {
     id: 'media-2',
-    date: '26-02-2026',
-    title: 'Regalia 2026 — Intercollegiate Cultural Fest Draws Wide Participation',
-    source: 'Coimbatore Press',
-    image: culturalFestImg,
-    imagePosition: 'object-left',
+    date: '01-07-2026',
+    title: 'National Academic Seminar & Innovation Meet Draws Experts',
+    source: 'Education Today',
+    edition: 'Higher Education Desk',
+    image: academicSeminarImg,
+    imagePosition: 'object-center',
+    summary:
+      'Thought leaders and industry specialists joined SNMV faculty and students to discuss AI, sustainable commerce, and employability skills.',
+    releaseBody:
+      'Hosted inside the main lecture auditorium, the seminar connected students from Computer Science, Data Analytics, Commerce, and Management with practising industry mentors. Interactive panel sessions emphasised practical project design, ethical technology adoption, and interdisciplinary research.',
+    highlights: [
+      'Keynote addresses on AI, FinTech, and analytics careers',
+      'Participation from 147 faculty members & student delegates',
+      'Student poster showcase under IIC guidance',
+      'Collaborative mentorship notes for final-year projects',
+    ],
   },
   {
     id: 'media-3',
-    date: '13-03-2026',
-    title: 'Annual Sports Day 2025–26 Celebrates Athletic Excellence',
-    source: 'Sports Digest',
-    image: sportsCampusImg,
+    date: '18-11-2025',
+    title: 'Modern Biotechnology & Computing Lab Drives Student Research',
+    source: 'Science & Campus',
+    edition: 'Research Feature',
+    image: scienceLabImg,
     imagePosition: 'object-center',
+    summary:
+      'Upgraded genomics, microbiology, and computing laboratories empower undergraduate and doctoral scholars with hands-on scientific training.',
+    releaseBody:
+      'Shri Nehru Maha Vidyalaya continues to invest in laboratory infrastructure supporting B.Sc Biotechnology, Microbiology, AIML, Data Science, and Ph.D programmes. Students regularly present experimental findings in national journals and inter-university symposia supported by the Science Club.',
+    highlights: [
+      'Dedicated microscopy and bioinformatics workstations',
+      'Hands-on research mentoring for UG, PG & Ph.D cohorts',
+      'Active Science Club & UGC value addition modules',
+      'Industry-aligned testing and data analysis workflows',
+    ],
   },
   {
     id: 'media-4',
-    date: '21-08-2025',
-    title: 'Inauguration of 32nd MBA Batch & World Entrepreneurs Day',
-    source: 'Education Today',
-    image: campusCourtyardImg,
-    imagePosition: 'object-center',
+    date: '26-02-2026',
+    title: 'Regalia 2026 — Intercollegiate Cultural Fest Draws Wide Participation',
+    source: 'Coimbatore Press',
+    edition: 'City & Culture',
+    image: culturalFestImg,
+    imagePosition: 'object-left',
+    summary:
+      'Hundreds of students from colleges across Coimbatore gathered at SNMV for music, classical dance, fine arts, and stage performances.',
+    releaseBody:
+      'Regalia 2026 celebrated India’s vibrant cultural traditions alongside contemporary youth creativity. Events spanned classical vocals, group choreography, theatre, photography, and literary debates—reinforcing SNMV’s mission to cultivate holistically and socially capable graduates.',
+    highlights: [
+      'Participation from colleges across the Coimbatore region',
+      '20+ on-stage and off-stage cultural competitions',
+      'Student-led organising committees and hospitality',
+      'Valedictory awards for overall championship',
+    ],
   },
   {
     id: 'media-5',
-    date: '18-11-2025',
-    title: 'Session on Achieving Problem Solution Fit & Wellness Programme',
-    source: 'SNMV IIC Bulletin',
-    image: libraryIasImg,
-    imagePosition: 'object-bottom',
+    date: '13-03-2026',
+    title: 'Annual Sports Day 2025–26 Celebrates Athletic Excellence',
+    source: 'Sports Digest',
+    edition: 'Regional Coverage',
+    image: sportsCampusImg,
+    imagePosition: 'object-center',
+    summary:
+      'Track and field finals capped a dynamic athletic season featuring student medallists supported by the SNMV Sports Scholarship.',
+    releaseBody:
+      'The college’s expansive 50-acre grounds hosted march-past ceremonies, relay championships, and inter-departmental athletics. Faculty and alumni praised the Sports Scholarship scheme for helping talented student-athletes excel both on the track and in university examinations.',
+    highlights: [
+      'Inter-departmental track, relay & field championships',
+      'Recognition of Sports Scholarship medallists',
+      'Follow-up to the Interschool Sports Fest – 2025',
+      'Community celebration promoting campus wellness',
+    ],
   },
   {
     id: 'media-6',
-    date: '05-12-2025',
-    title: 'Vettrippadigal 2025 Honours Student Achievers',
+    date: '21-08-2025',
+    title: 'Inauguration of 32nd MBA Batch & World Entrepreneurs Day',
     source: 'Regional News',
-    image: campusHeroImg,
+    edition: 'Business & Campus',
+    image: campusCourtyardImg,
     imagePosition: 'object-center',
+    summary:
+      'Incoming postgraduate management students began their academic journey with Entrepreneurship Development Program workshops.',
+    releaseBody:
+      'The Department of Management Studies welcomed its 32nd MBA cohort with industry orientation sessions, case-study discussions, and problem-solution fit clinics organised in association with the Institution’s Innovation Council (IIC) and Entrepreneurship Development Cell.',
+    highlights: [
+      'Orientation for the 32nd AICTE-approved MBA batch',
+      'World Entrepreneurs Day founder interaction',
+      'Practical problem-solution fit workshop series',
+      'Corporate placement calendar briefing',
+    ],
   },
 ];
 

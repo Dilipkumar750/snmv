@@ -4,7 +4,7 @@ import { HERO_SLIDES } from '../../data/snmvData';
 
 const SLIDE_DURATION = 6000;
 
-export default function Hero({ onNavigateSection }) {
+export default function Hero({ onNavigateSection, onOpenAnnouncements }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -32,10 +32,10 @@ export default function Hero({ onNavigateSection }) {
   return (
     <section
       id="home"
-      className="relative h-[560px] w-full overflow-hidden bg-navy-deep sm:h-[610px] lg:h-[650px]"
+      className="relative h-[560px] w-full overflow-hidden bg-navy-deep sm:h-[620px] lg:h-[660px]"
       aria-label="Campus Highlights Carousel"
     >
-      {/* Background Crossfade Slides with Gentle Ken Burns Zoom */}
+      {/* Crossfade Campus Photography */}
       {HERO_SLIDES.map((slide, idx) => {
         const isActive = idx === activeIndex;
         return (
@@ -59,134 +59,146 @@ export default function Hero({ onNavigateSection }) {
         );
       })}
 
-      {/* Royal Navy Gradient Scrim */}
+      {/* Editorial Navy Contrast Scrim */}
       <div
-        className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-deep/92 via-navy-deep/48 to-navy-deep/15"
+        className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-deep/92 via-navy-deep/45 to-navy-deep/15"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 z-[2] bg-gradient-to-r from-navy-deep/88 via-navy-deep/42 to-transparent"
+        className="absolute inset-0 z-[2] bg-gradient-to-r from-navy-deep/85 via-navy-deep/40 to-transparent"
         aria-hidden="true"
       />
 
-      {/* Slide Content */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-4 pb-8 pt-20 sm:px-6 sm:pb-11 lg:px-8 lg:pb-12">
-        <div key={activeSlide.id} className="animate-hero-text max-w-3xl">
-          <div className="flex items-center gap-3">
-            <span className="h-[2px] w-8 rounded-full bg-gold" aria-hidden="true" />
-            <p className="font-display text-[11px] font-bold tracking-[0.15em] text-gold-light sm:text-xs">
-              {activeSlide.kicker}
-            </p>
-          </div>
-          <h1 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.75rem)] font-extrabold leading-[1.07] tracking-[-0.025em] text-white">
-            {activeSlide.title}
-          </h1>
-          <p className="mt-3.5 max-w-2xl text-sm font-medium text-white/85 sm:text-base">
-            {activeSlide.subtitle}
+      {/* Editorial Copy */}
+      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-between px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="hidden items-center justify-end sm:flex">
+          <p className="font-display text-[11px] font-medium tracking-[0.14em] text-white/80">
+            Autonomous · NAAC “A+” Grade · Affiliated to Bharathiar University
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigateSection(activeSlide.ctaTarget)}
-              className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-lg bg-crimson-gradient px-6 py-3 font-display text-xs font-bold tracking-[0.06em] text-white shadow-[0_12px_28px_rgba(217,27,34,0.38)] transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(217,27,34,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep sm:text-[13px]"
-            >
-              <span>{activeSlide.ctaLabel.toUpperCase()}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
         </div>
 
-        {/* Bottom Controls + Up Next White-Framed Preview Card */}
-        <div className="mt-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="inline-flex w-fit items-center gap-3 rounded-full border border-white/20 bg-navy-deep/75 px-4 py-2 backdrop-blur-md">
-            <div className="font-display text-xs font-semibold tabular-nums text-white/75">
-              <span className="text-sm font-extrabold text-gold-light">
-                {formatNum(activeIndex)}
-              </span>{' '}
-              / {formatNum(total - 1)}
-            </div>
-
-            <div className="hidden items-center gap-1.5 sm:flex" role="tablist" aria-label="Choose slide">
-              {HERO_SLIDES.map((s, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Go to slide ${idx + 1}: ${s.title}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`relative h-1 overflow-hidden rounded-full bg-white/30 transition-all duration-200 ${
-                      isActive ? 'w-9' : 'w-4 hover:bg-white/55'
-                    }`}
-                  >
-                    {isActive && (
-                      <span
-                        key={`${activeIndex}-${isPaused}`}
-                        className={`block h-full w-full bg-gold-light ${
-                          isPaused ? '' : 'animate-progress-fill'
-                        }`}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-1 pl-1">
+        <div className="pb-10 lg:pb-12">
+          <div key={activeSlide.id} className="animate-hero-text max-w-3xl">
+            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
+              {activeSlide.kicker}
+            </p>
+            <h1 className="mt-3 font-serif text-[clamp(2.25rem,4.6vw,4.15rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-white">
+              {activeSlide.title}
+            </h1>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:text-base">
+              {activeSlide.subtitle}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <button
                 type="button"
-                onClick={goPrev}
-                aria-label="Previous slide"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/20"
+                onClick={() => onNavigateSection(activeSlide.ctaTarget)}
+                className="inline-flex min-h-[46px] items-center gap-2.5 whitespace-nowrap bg-crimson px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors duration-150 hover:bg-crimson-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
               >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>{activeSlide.ctaLabel}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={() => setIsPaused((p) => !p)}
-                aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/20"
+                onClick={onOpenAnnouncements}
+                className="whitespace-nowrap border-b border-gold-light/70 pb-1 font-display text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:border-white hover:text-gold-light"
               >
-                {isPaused ? (
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label="Next slide"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/20"
-              >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                Latest Announcements
               </button>
             </div>
           </div>
 
-          {/* Crisp White/Glass Up Next Card */}
-          <button
-            type="button"
-            onClick={goNext}
-            className="hidden items-center gap-3.5 rounded-2xl border border-white/25 bg-white/95 p-2 pr-5 text-left shadow-[0_18px_40px_rgba(17,22,71,0.3)] backdrop-blur-md transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-white md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-          >
-            <img
-              src={nextSlide.image}
-              alt={nextSlide.nextLabel}
-              className={`h-14 w-20 shrink-0 rounded-xl object-cover ${nextSlide.imagePosition}`}
-              referrerPolicy="no-referrer"
-            />
-            <div className="min-w-0 max-w-[200px]">
-              <div className="font-display text-[10px] font-bold tracking-[0.12em] text-crimson tabular-nums">
-                UP NEXT · {formatNum(nextIndex)}
+          {/* Architectural Bottom Rail */}
+          <div className="mt-10 flex flex-col justify-between gap-4 border-t border-white/20 pt-5 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-5">
+              <div className="font-display text-xs font-medium tabular-nums text-white/70">
+                <span className="text-sm font-bold text-white">{formatNum(activeIndex)}</span>
+                <span className="mx-1.5 text-white/40">/</span>
+                {formatNum(total - 1)}
               </div>
-              <div className="mt-0.5 truncate font-display text-xs font-extrabold text-navy">
-                {activeSlide.nextLabel}
+
+              {/* Hairline Progress Segments */}
+              <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
+                {HERO_SLIDES.map((s, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Slide ${idx + 1}: ${s.title}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`relative h-[2px] overflow-hidden bg-white/30 transition-all duration-200 ${
+                        isActive ? 'w-12' : 'w-5 hover:bg-white/60'
+                      }`}
+                    >
+                      {isActive && (
+                        <span
+                          key={`${activeIndex}-${isPaused}`}
+                          className={`block h-full w-full bg-gold-light ${
+                            isPaused ? '' : 'animate-progress-fill'
+                          }`}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous slide"
+                  className="flex h-8 w-8 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white hover:text-navy-deep"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPaused((p) => !p)}
+                  aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                  className="flex h-8 w-8 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white hover:text-navy-deep"
+                >
+                  {isPaused ? (
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next slide"
+                  className="flex h-8 w-8 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white hover:text-navy-deep"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
-          </button>
+
+            {/* Sharp Horizontal Next Slide Preview */}
+            <button
+              type="button"
+              onClick={goNext}
+              className="hidden items-center gap-3.5 border border-white/25 bg-navy-deep/70 p-1.5 pr-4 text-left backdrop-blur-sm transition-colors duration-150 hover:bg-white hover:text-navy-deep md:flex group"
+            >
+              <img
+                src={nextSlide.image}
+                alt={nextSlide.nextLabel}
+                className={`h-11 w-16 shrink-0 object-cover ${nextSlide.imagePosition}`}
+                referrerPolicy="no-referrer"
+              />
+              <div className="min-w-0 max-w-[200px]">
+                <div className="font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-light group-hover:text-crimson tabular-nums">
+                  Up Next · {formatNum(nextIndex)}
+                </div>
+                <div className="truncate font-display text-xs font-bold text-white group-hover:text-navy-deep">
+                  {activeSlide.nextLabel}
+                </div>
+              </div>
+            </button>
+          </div>
         </div>
       </div>
     </section>

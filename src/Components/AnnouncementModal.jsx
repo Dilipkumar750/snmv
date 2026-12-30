@@ -13,9 +13,7 @@ export default function AnnouncementModal({
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+      if (event.key === 'Escape') onClose();
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -36,16 +34,15 @@ export default function AnnouncementModal({
       aria-labelledby="announcement-modal-title"
     >
       <div
-        className="animate-modal-fade fixed inset-0 bg-navy-deep/72 backdrop-blur-[3px]"
+        className="animate-modal-fade fixed inset-0 bg-navy-deep/75 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="animate-modal-panel relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-gold/40 bg-white shadow-[0_32px_90px_rgba(17,22,71,0.42)]">
-        {/* SNMV Royal Navy Gradient Header */}
-        <div className="bg-navy-gradient flex items-start justify-between gap-4 border-b-2 border-gold px-6 py-5 text-white sm:px-8">
+      <div className="animate-modal-panel relative z-10 w-full max-w-2xl border border-line-strong bg-white shadow-[0_32px_80px_rgba(16,20,66,0.4)]">
+        <div className="bg-navy-architectural flex items-start justify-between gap-4 border-b-2 border-gold px-6 py-5 text-white sm:px-8">
           <div className="space-y-3">
-            <div className="inline-block rounded-lg bg-white px-2.5 py-1.5 shadow-sm">
+            <div className="inline-block bg-white px-2.5 py-1.5">
               <img
                 src={SNMV_LOGO}
                 alt="SNMV College Logo"
@@ -54,12 +51,12 @@ export default function AnnouncementModal({
               />
             </div>
             <div>
-              <p className="font-display text-[11px] font-bold tracking-[0.14em] text-gold-light">
-                CAMPUS NOTICEBOARD
+              <p className="font-display text-[10.5px] font-bold uppercase tracking-[0.16em] text-gold-light">
+                Campus Noticeboard
               </p>
               <h2
                 id="announcement-modal-title"
-                className="mt-1 font-display text-2xl font-extrabold tracking-tight text-white"
+                className="mt-1 font-serif text-2xl font-semibold text-white"
               >
                 Important Announcements
               </h2>
@@ -69,22 +66,23 @@ export default function AnnouncementModal({
             type="button"
             onClick={onClose}
             aria-label="Close announcements popup"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/25 text-white transition-colors hover:bg-white hover:text-navy-deep"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Announcement Items */}
-        <div className="max-h-[54vh] divide-y divide-line overflow-y-auto bg-white px-6 py-2 sm:px-8">
+        <div className="max-h-[54vh] divide-y divide-line overflow-y-auto px-6 py-2 sm:px-8">
           {ANNOUNCEMENTS.map((item) => (
             <article key={item.title} className="py-5">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                <span className="font-display font-bold text-crimson">{item.label}</span>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums font-medium text-ink-subtle">{item.date}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle">
+                <span className="font-display font-bold uppercase tracking-[0.06em] text-crimson">
+                  {item.label}
+                </span>
+                <span aria-hidden="true">/</span>
+                <span className="tabular-nums font-medium">{item.date}</span>
               </div>
-              <h3 className="mt-1.5 font-display text-lg font-bold text-navy">
+              <h3 className="mt-1.5 font-serif text-xl font-semibold text-navy-deep">
                 {item.title}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
@@ -92,7 +90,6 @@ export default function AnnouncementModal({
           ))}
         </div>
 
-        {/* Footer Actions */}
         <div className="flex flex-col gap-3 border-t border-line bg-canvas-mist px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="flex items-center gap-2 text-xs text-ink-muted tabular-nums">
             <Phone className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
@@ -108,7 +105,7 @@ export default function AnnouncementModal({
                 onClose();
                 onViewNews();
               }}
-              className="whitespace-nowrap rounded-full border border-navy/25 bg-white px-4 py-2 font-display text-xs font-bold text-navy transition-colors hover:bg-navy-soft"
+              className="whitespace-nowrap border border-navy/30 bg-white px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-navy hover:bg-navy hover:text-white transition-colors"
             >
               View All News
             </button>
@@ -118,9 +115,9 @@ export default function AnnouncementModal({
                 onClose();
                 onOpenAdmission();
               }}
-              className="bg-crimson-gradient inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 font-display text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap bg-crimson px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-white hover:bg-crimson-deep transition-colors"
             >
-              <span>Apply Now</span>
+              <span>Admission Enquiry</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>

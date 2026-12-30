@@ -8,13 +8,33 @@ import AdmissionModal from './Components/AdmissionModal';
 import Home from './Pages/Home/Home';
 
 export default function App() {
-  const [activeCourseTab, setActiveCourseTab] = useState('ug');
+  const [activeCourseTab, setActiveCourseTab] = useState('all');
+  const [activeFeedbackTab, setActiveFeedbackTab] = useState('all');
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [showAdmission, setShowAdmission] = useState(false);
+  const [admissionState, setAdmissionState] = useState({
+    open: false,
+    programme: null,
+    key: 0,
+  });
 
-  const handleNavigateSection = useCallback((href, tab) => {
+  const handleOpenAdmission = useCallback((programmeName) => {
+    setAdmissionState((prev) => ({
+      open: true,
+      programme: typeof programmeName === 'string' ? programmeName : null,
+      key: prev.key + 1,
+    }));
+  }, []);
+
+  const handleCloseAdmission = useCallback(() => {
+    setAdmissionState((prev) => ({ ...prev, open: false }));
+  }, []);
+
+  const handleNavigateSection = useCallback((href, tab, feedbackTab) => {
     if (tab) {
       setActiveCourseTab(tab);
+    }
+    if (feedbackTab) {
+      setActiveFeedbackTab(feedbackTab);
     }
     if (!href || href === '#home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -32,10 +52,10 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-white text-ink flex flex-col">
+      <div className="min-h-screen bg-canvas text-ink flex flex-col">
         <Header
           onNavigateSection={handleNavigateSection}
-          onOpenAdmission={() => setShowAdmission(true)}
+          onOpenAdmission={() => handleOpenAdmission()}
           onOpenAnnouncements={() => setShowAnnouncement(true)}
         />
 
@@ -47,9 +67,11 @@ export default function App() {
                 <Home
                   activeCourseTab={activeCourseTab}
                   onChangeCourseTab={setActiveCourseTab}
+                  activeFeedbackTab={activeFeedbackTab}
+                  onChangeFeedbackTab={setActiveFeedbackTab}
                   onNavigateSection={handleNavigateSection}
                   onOpenAnnouncements={() => setShowAnnouncement(true)}
-                  onOpenAdmission={() => setShowAdmission(true)}
+                  onOpenAdmission={handleOpenAdmission}
                 />
               }
             />
@@ -59,9 +81,11 @@ export default function App() {
                 <Home
                   activeCourseTab={activeCourseTab}
                   onChangeCourseTab={setActiveCourseTab}
+                  activeFeedbackTab={activeFeedbackTab}
+                  onChangeFeedbackTab={setActiveFeedbackTab}
                   onNavigateSection={handleNavigateSection}
                   onOpenAnnouncements={() => setShowAnnouncement(true)}
-                  onOpenAdmission={() => setShowAdmission(true)}
+                  onOpenAdmission={handleOpenAdmission}
                 />
               }
             />
@@ -69,18 +93,20 @@ export default function App() {
         </div>
 
         <Footer onNavigateSection={handleNavigateSection} />
-        <ScrollToTop onOpenAdmission={() => setShowAdmission(true)} />
+        <ScrollToTop onOpenAdmission={() => handleOpenAdmission()} />
 
         <AnnouncementModal
           isOpen={showAnnouncement}
           onClose={() => setShowAnnouncement(false)}
           onViewNews={handleViewNews}
-          onOpenAdmission={() => setShowAdmission(true)}
+          onOpenAdmission={() => handleOpenAdmission()}
         />
 
         <AdmissionModal
-          isOpen={showAdmission}
-          onClose={() => setShowAdmission(false)}
+          key={admissionState.key}
+          isOpen={admissionState.open}
+          defaultProgramme={admissionState.programme}
+          onClose={handleCloseAdmission}
         />
       </div>
     </BrowserRouter>

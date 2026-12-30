@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { CONTACT_INFO, NAV_ITEMS, TOP_DISCLOSURES } from '../data/snmvData';
 
 const SNMV_LOGO = '/assets/aistudio/image_081441d3.png';
@@ -18,7 +18,7 @@ export default function Header({
   const navRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -52,89 +52,87 @@ export default function Header({
   };
 
   const handleMouseLeave = () => {
-    closeTimerRef.current = setTimeout(() => {
-      setOpenDropdown(null);
-    }, 150);
+    closeTimerRef.current = setTimeout(() => setOpenDropdown(null), 160);
   };
 
-  const handleLinkClick = (event, href, tab) => {
+  const handleLinkClick = (event, href, tab, feedbackTab) => {
     event.preventDefault();
     setOpenDropdown(null);
     setMobileOpen(false);
-    onNavigateSection(href, tab);
+    onNavigateSection(href, tab, feedbackTab);
   };
 
   return (
     <>
-      {/* Top Royal Navy Gradient Utility Bar with Gold Hairline Accent */}
-      <div className="bg-hero-bar-gradient border-b-2 border-gold/80 text-white">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-2 text-[11px] sm:px-6 lg:px-8">
+      {/* Institutional Accreditation Bar */}
+      <div className="bg-masthead-bar border-b border-gold/50 text-white">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 py-2 text-[11px] sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-            {TOP_DISCLOSURES.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item.href)}
-                className="whitespace-nowrap font-medium tracking-wide text-white/90 transition-colors duration-150 hover:text-gold-light focus-visible:outline-none focus-visible:underline"
-              >
-                {item.label}
-              </a>
+            {TOP_DISCLOSURES.map((item, idx) => (
+              <span key={item.label} className="inline-flex items-center gap-3.5">
+                <a
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item.href, undefined, item.feedbackTab)}
+                  className={`whitespace-nowrap font-display text-[10.5px] tracking-[0.03em] transition-colors hover:text-gold-light focus-visible:outline-none focus-visible:underline ${
+                    item.feedbackTab ? 'font-semibold text-gold-light/95' : 'font-medium text-white/85'
+                  }`}
+                >
+                  {item.label}
+                </a>
+                {idx < TOP_DISCLOSURES.length - 1 && (
+                  <span className="hidden text-white/25 xl:inline" aria-hidden="true">
+                    /
+                  </span>
+                )}
+              </span>
             ))}
           </div>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden items-center gap-5 lg:flex">
             <a
               href={`tel:${CONTACT_INFO.phones[0]}`}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-gold-light transition-colors hover:text-white tabular-nums pr-1"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap font-display text-[11px] font-semibold text-gold-light transition-colors hover:text-white tabular-nums"
             >
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <Phone className="h-3 w-3" aria-hidden="true" />
               <span>{CONTACT_INFO.admissionPhones[0]}</span>
             </a>
             <button
               type="button"
               onClick={onOpenAnnouncements}
-              className="whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-3.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-white/20"
+              className="whitespace-nowrap font-display text-[11px] font-semibold text-white/90 underline-offset-4 transition-colors hover:text-gold-light hover:underline"
             >
-              Announcements
-            </button>
-            <button
-              type="button"
-              onClick={onOpenAdmission}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-1 text-[11px] font-bold text-navy shadow-sm transition-all duration-150 hover:bg-gold-pale hover:text-navy-deep hover:scale-[1.03]"
-            >
-              <span>Apply Now</span>
-              <ArrowRight className="h-3 w-3 text-crimson" aria-hidden="true" />
+              Notices
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky Crisp White Navigation Bar */}
+      {/* Main Crisp Architectural Masthead */}
       <header
         ref={navRef}
-        className={`sticky top-0 z-40 w-full border-b bg-white/95 backdrop-blur-md transition-shadow duration-200 ${
+        className={`sticky top-0 z-40 w-full border-b bg-[#F8F9FB]/95 backdrop-blur-sm transition-all duration-200 ${
           scrolled
-            ? 'border-line shadow-[0_12px_34px_rgba(17,22,71,0.1)]'
+            ? 'border-line-strong shadow-[0_6px_24px_rgba(16,20,66,0.08)]'
             : 'border-line'
         }`}
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:gap-6 lg:px-8 lg:py-3">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:gap-8 lg:px-8 lg:py-3">
           {/* Official SNMV Logo */}
           <Link
             to="/"
             onClick={(e) => handleLinkClick(e, '#home')}
-            className="shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
             aria-label="Shri Nehru Maha Vidyalaya Home"
           >
             <img
               src={SNMV_LOGO}
               alt="Shri Nehru Maha Vidyalaya College of Arts and Science (SNMV) Autonomous"
-              className="h-10 w-auto object-contain sm:h-11 xl:h-12"
+              className="h-10 w-auto object-contain sm:h-11 xl:h-[50px]"
               referrerPolicy="no-referrer"
             />
           </Link>
 
-          {/* Desktop Navigation with Smooth Fade Dropdowns */}
+          {/* Desktop Navigation with Smooth Fade Dropdown Panels */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-0.5 lg:flex xl:gap-1"
@@ -149,10 +147,10 @@ export default function Header({
                     key={item.label}
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href, item.tab)}
-                    className="group relative whitespace-nowrap shrink-0 rounded px-2.5 py-2 font-display text-[13px] font-semibold text-ink transition-colors duration-150 hover:text-navy xl:px-3 xl:text-[13.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
+                    className="group relative whitespace-nowrap shrink-0 px-2.5 py-2 font-display text-[13px] font-semibold tracking-[-0.005em] text-ink transition-colors duration-150 hover:text-navy xl:px-3"
                   >
                     <span>{item.label}</span>
-                    <span className="absolute inset-x-2.5 bottom-1 h-[2px] origin-left scale-x-0 rounded-full bg-gradient-to-r from-navy to-crimson transition-transform duration-200 ease-smooth group-hover:scale-x-100" />
+                    <span className="absolute inset-x-2.5 bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-crimson transition-transform duration-200 ease-smooth group-hover:scale-x-100" />
                   </a>
                 );
               }
@@ -169,7 +167,7 @@ export default function Header({
                     aria-expanded={isOpen}
                     aria-haspopup="true"
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded px-2.5 py-2 font-display text-[13px] font-semibold transition-colors duration-150 xl:px-3 xl:text-[13.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 ${
+                    className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-2 font-display text-[13px] font-semibold tracking-[-0.005em] transition-colors duration-150 xl:px-3 ${
                       isOpen ? 'text-navy' : 'text-ink hover:text-navy'
                     }`}
                   >
@@ -182,33 +180,44 @@ export default function Header({
                     />
                   </button>
 
-                  {/* Smooth Fade Dropdown Panel */}
+                  {/* Architectural Fade Dropdown Panel */}
                   <div
                     role="menu"
                     aria-label={`${item.label} submenu`}
-                    className={`absolute left-0 top-full w-72 pt-2.5 transition-all duration-200 ease-smooth ${
+                    className={`absolute left-0 top-full w-[310px] pt-3 transition-all duration-200 ease-smooth ${
                       isOpen
                         ? 'opacity-100 translate-y-0 pointer-events-auto'
-                        : 'opacity-0 translate-y-2 pointer-events-none'
+                        : 'opacity-0 translate-y-1.5 pointer-events-none'
                     }`}
                   >
-                    <div className="overflow-hidden rounded-xl border border-line border-t-2 border-t-gold bg-white p-2 shadow-[0_22px_52px_rgba(17,22,71,0.16)]">
-                      {item.dropdown.map((sub) => (
-                        <a
-                          key={sub.title}
-                          role="menuitem"
-                          href={sub.href}
-                          onClick={(e) => handleLinkClick(e, sub.href, sub.tab)}
-                          className="group/item block rounded-lg px-3.5 py-2.5 transition-colors duration-150 hover:bg-gradient-to-r hover:from-navy-soft hover:to-white focus-visible:bg-navy-soft focus-visible:outline-none"
-                        >
-                          <div className="font-display text-sm font-bold text-navy transition-colors group-hover/item:text-crimson">
-                            {sub.title}
-                          </div>
-                          <div className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                            {sub.desc}
-                          </div>
-                        </a>
-                      ))}
+                    <div className="border border-line-strong border-t-2 border-t-navy bg-white shadow-[0_20px_48px_rgba(16,20,66,0.14)]">
+                      <div className="border-b border-line bg-canvas-mist px-4 py-2 font-display text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink-subtle">
+                        {item.label}
+                      </div>
+                      <div className="divide-y divide-line">
+                        {item.dropdown.map((sub) => (
+                          <a
+                            key={sub.title}
+                            role="menuitem"
+                            href={sub.href}
+                            onClick={(e) => handleLinkClick(e, sub.href, sub.tab)}
+                            className="group/item flex items-start justify-between gap-3 px-4 py-3 transition-colors duration-150 hover:bg-canvas-mist focus-visible:bg-canvas-mist focus-visible:outline-none"
+                          >
+                            <div>
+                              <div className="font-display text-[13px] font-bold text-navy-deep transition-colors group-hover/item:text-crimson">
+                                {sub.title}
+                              </div>
+                              <div className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+                                {sub.desc}
+                              </div>
+                            </div>
+                            <ArrowUpRight
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-line-strong transition-all duration-150 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-crimson"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -216,21 +225,22 @@ export default function Header({
             })}
           </nav>
 
-          {/* Mobile Controls */}
-          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          {/* Primary Action */}
+          <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               onClick={onOpenAdmission}
-              className="hidden whitespace-nowrap rounded-full bg-crimson-gradient px-4 py-2 font-display text-xs font-bold text-white shadow-sm transition-opacity hover:opacity-95 sm:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap bg-crimson px-4 py-2.5 font-display text-xs font-bold tracking-[0.03em] text-white transition-colors duration-150 hover:bg-crimson-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:inline-flex"
             >
-              Apply Now
+              <span>Admission Enquiry</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-navy transition-colors hover:bg-navy-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+              className="inline-flex h-11 w-11 items-center justify-center border border-line-strong text-navy transition-colors hover:bg-canvas-mist lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -241,9 +251,9 @@ export default function Header({
           </div>
         </div>
 
-        {/* Mobile Fade Navigation Drawer */}
+        {/* Mobile Drawer */}
         <div
-          className={`overflow-hidden border-t border-line bg-white transition-all duration-200 ease-smooth lg:hidden ${
+          className={`overflow-hidden border-t border-line bg-[#F8F9FB] transition-all duration-200 ease-smooth lg:hidden ${
             mobileOpen
               ? 'max-h-[82vh] opacity-100 overflow-y-auto'
               : 'max-h-0 opacity-0 pointer-events-none border-t-0'
@@ -294,7 +304,7 @@ export default function Header({
                           key={sub.title}
                           href={sub.href}
                           onClick={(e) => handleLinkClick(e, sub.href, sub.tab)}
-                          className="block rounded-lg px-2.5 py-2 hover:bg-navy-soft"
+                          className="block border-b border-line/60 px-2 py-2.5 last:border-b-0"
                         >
                           <div className="font-display text-sm font-bold text-navy">{sub.title}</div>
                           <div className="text-xs text-ink-muted">{sub.desc}</div>
@@ -312,9 +322,9 @@ export default function Header({
                   setMobileOpen(false);
                   onOpenAdmission();
                 }}
-                className="min-h-[44px] w-full rounded-full bg-crimson-gradient px-4 py-2.5 font-display text-sm font-bold text-white"
+                className="min-h-[44px] w-full bg-crimson px-4 py-2.5 font-display text-sm font-bold text-white"
               >
-                Apply Now / Enquire
+                Admission Enquiry
               </button>
               <button
                 type="button"
@@ -322,7 +332,7 @@ export default function Header({
                   setMobileOpen(false);
                   onOpenAnnouncements();
                 }}
-                className="min-h-[44px] w-full rounded-full border border-navy/25 px-4 py-2.5 font-display text-sm font-semibold text-navy hover:bg-navy-soft"
+                className="min-h-[44px] w-full border border-navy/30 px-4 py-2.5 font-display text-sm font-semibold text-navy"
               >
                 View Announcements
               </button>

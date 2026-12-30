@@ -25,23 +25,23 @@ export default function ScrollToTop({ onOpenAdmission }) {
 
   return (
     <>
-      {/* Vertical Floating "ENQUIRE NOW" Tab in SNMV Crimson Gradient */}
+      {/* Sharp Vertical Edge Admissions Tab */}
       <button
         type="button"
         onClick={onOpenAdmission}
-        className="bg-crimson-gradient fixed right-0 top-1/2 z-30 hidden -translate-y-1/2 items-center justify-center rounded-l-xl border-y border-l border-white/25 px-2.5 py-5 font-display text-[11px] font-bold tracking-[0.16em] text-white shadow-[0_10px_28px_rgba(217,27,34,0.34)] transition-all duration-200 ease-smooth hover:pr-3.5 md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="fixed right-0 top-1/2 z-30 hidden -translate-y-1/2 items-center justify-center border-y border-l border-gold/50 bg-crimson px-2 py-4 font-display text-[10.5px] font-bold uppercase tracking-[0.18em] text-white transition-all duration-150 hover:bg-crimson-deep hover:pr-3 md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
         style={{ writingMode: 'vertical-rl' }}
       >
-        ENQUIRE NOW
+        Admission Enquiry
       </button>
 
-      {/* Bottom Right Floating Stack */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+      {/* Bottom Right Minimal Utility Stack */}
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
         <button
           type="button"
           onClick={handleBackToTop}
           aria-label="Scroll back to top"
-          className={`flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white shadow-lg transition-all duration-200 ease-smooth hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+          className={`flex h-10 w-10 items-center justify-center border border-line-strong bg-[#F8F9FB] text-navy shadow-md transition-all duration-200 hover:bg-navy hover:text-white ${
             visible
               ? 'translate-y-0 opacity-100 pointer-events-auto'
               : 'translate-y-3 opacity-0 pointer-events-none'
@@ -55,9 +55,9 @@ export default function ScrollToTop({ onOpenAdmission }) {
           target="_blank"
           rel="noreferrer"
           aria-label="Chat with SNMV Admissions on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1FAF54] text-white shadow-[0_10px_24px_rgba(31,175,84,0.36)] transition-transform duration-200 ease-smooth hover:scale-105 hover:bg-[#199947] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FAF54] focus-visible:ring-offset-2"
+          className="flex h-11 w-11 items-center justify-center bg-[#199947] text-white shadow-md transition-transform duration-150 hover:scale-105"
         >
-          <MessageCircle className="h-6 w-6" aria-hidden="true" />
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
         </a>
       </div>
     </>
